@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090817"><meta name="description" content="VIBE ARENA — play with friends on their own phones.">
+<title>VIBE ARENA</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg-glow glow-a"></div><div class="bg-glow glow-b"></div>
+<header class="top"><a class="brand" href="/"><span class="brand-icon">✦</span> VIBE<span>ARENA</span></a><div class="top-right"><span class="live-dot"></span><span>ONLINE PARTY</span><button id="soundToggle" class="icon-btn" title="Toggle sound">♫</button></div></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><div class="pill">✦ YOUR CREW, CONNECTED</div><h1>Same room.<br><span class="gradient">Different phones.</span></h1><p class="hero-copy">Create a game room, share the code, and let your friends join from their own phones. The fun finally goes online.</p><div class="hero-actions"><button class="btn primary big" id="createRoom">Create a room <span>→</span></button><button class="btn ghost big" id="showJoin">Join with code</button></div><div class="social-proof"><div class="avatars"><i>😎</i><i>🤩</i><i>🫶</i><i>🔥</i></div><span>Up to 12 friends in one arena.</span></div></div>
+ <div class="game-section"><div class="section-kicker">PICK YOUR ENERGY</div><div class="section-title">Four ways to play <span>↘</span></div><div class="game-grid">
+ <div class="game-card card-purple"><span class="game-emoji">🤔</span><span class="game-tag">IMPOSSIBLE CHOICES</span><b>Would You Rather?</b><small>Pick a side. Defend your choice.</small></div>
+ <div class="game-card card-pink"><span class="game-emoji">👀</span><span class="game-tag">POINT AT SOMEONE</span><b>Who's Most Likely?</b><small>Vote from your own phone.</small></div>
+ <div class="game-card card-blue"><span class="game-emoji">🎤</span><span class="game-tag">GET TALKING</span><b>Truth or Dare</b><small>Funny, friendly, no pressure.</small></div>
+ <div class="game-card card-orange"><span class="game-emoji">⚡</span><span class="game-tag">BE QUICK</span><b>BE QUICK</b><small>Beat the timer together.</small></div></div></div>
+ <div class="how-strip"><span class="how-icon">🌐</span><div><b>Everyone joins on their own phone.</b><small>One person hosts. Friends enter the room code. No app-store download needed.</small></div><span class="how-arrow">✦</span></div>
+</section>
+<section id="join" class="screen"><button class="back" data-home>← Back</button><div class="setup-wrap"><div class="pill">JOIN YOUR FRIENDS</div><h2>Enter the<br><span class="gradient">room code.</span></h2><p class="muted">Ask the host for the 6-character code shown on their screen.</p><form id="joinForm" class="player-entry"><input id="joinCode" maxlength="6" placeholder="e.g. A7K9Q2" autocapitalize="characters" required><button class="btn primary">Join →</button></form><p class="muted" id="joinError"></p></div></section>
+<section id="lobby" class="screen"><button class="back" id="leaveLobby">← Leave room</button><div class="setup-wrap"><div class="pill">YOU'RE IN THE ARENA</div><h2>Waiting for<br><span class="gradient">the crew.</span></h2><div class="room-code-card"><small>SHARE THIS ROOM CODE</small><div class="room-code" id="roomCode">------</div><button class="btn ghost" id="copyCode">Copy invite code</button></div><div class="lobby-heading"><b>Players in the room</b><span id="lobbyCount">0/12</span></div><div id="lobbyPlayers" class="lobby-players"></div><div id="hostControls" class="host-controls" hidden><label for="gameSelect">Choose a game</label><select id="gameSelect"><option value="would">Would You Rather?</option><option value="most">Who's Most Likely?</option><option value="truth">Truth or Dare</option><option value="quick">Quick Fire</option></select><button id="startOnline" class="btn primary big">Start game →</button></div><p id="lobbyHint" class="muted">The host will start the game when everyone is ready.</p></div></section>
+<section id="play" class="screen"><div class="play-top"><button class="back" id="leaveGame">✕ Leave</button><div class="round-pill" id="roundLabel">ROUND 01</div><div class="players-mini" id="onlineCount"></div></div><div class="play-content"><div class="game-label" id="gameLabel">WOULD YOU RATHER?</div><div class="turn-label" id="turnLabel">EVERYONE'S TURN</div><div id="question" class="question">Would you rather...</div><div id="choices" class="choices"></div><div id="voteStatus" class="vote-status"></div><div class="play-actions"><button id="nextQuestion" class="btn primary big" hidden>Next round →</button></div><div class="tiny-note">Keep it kind. Anyone can skip a prompt.</div></div></section>
+<section id="result" class="screen"><div class="result-card"><div class="result-icon">🏆</div><div class="pill">THE ARENA REMEMBERS</div><h2>That's a<br><span class="gradient">whole vibe.</span></h2><p id="resultText">Your group made it through.</p><div id="scoreBoard" class="scoreboard"></div><button class="btn primary big" id="backLobby">Back to room →</button></div></section>
+</main><div id="toast" class="toast"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
