@@ -1,0 +1,17 @@
+{
+  "name": "VIBE ARENA",
+  "short_name": "Vibe Arena",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090817",
+  "theme_color": "#090817",
+  "description": "Play party games with friends on their own phones",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
